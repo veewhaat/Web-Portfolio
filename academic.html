@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academic History - Vishaall Kanagasabai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --dark-bg: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(240, 147, 251, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: backgroundShift 20s ease-in-out infinite;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      33% { transform: translateX(-10px) translateY(-10px); }
+      66% { transform: translateX(10px) translateY(10px); }
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      position: relative;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      position: relative;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--gradient-2);
+      border-radius: 2px;
+      animation: expandWidth 1s ease-out 0.5s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 100px; }
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      gap: 3rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: var(--gradient-1);
+      border-radius: 2px;
+    }
+
+    .timeline article {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      margin-left: 2rem;
+      transition: all 0.3s ease;
+      animation: slideInRight 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .timeline article:nth-child(1) { animation-delay: 0.2s; }
+    .timeline article:nth-child(2) { animation-delay: 0.4s; }
+    .timeline article:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .timeline article::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: 2rem;
+      width: 16px;
+      height: 16px;
+      background: var(--gradient-2);
+      border: 3px solid var(--dark-bg);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .timeline article:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .timeline article h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .timeline article p:first-of-type {
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .timeline article p:last-of-type {
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .results {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease-out 0.8s both;
+    }
+
+    .results::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-2);
+    }
+
+    .results h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .results ul {
+      list-style: none;
+      space-y: 1rem;
+    }
+
+    .results li {
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      position: relative;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+    }
+
+    .results li::before {
+      content: '✨';
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .results li {
+      padding-left: 3rem;
+    }
+
+    .results li:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(5px);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .site-nav {
+      position: sticky;
+      bottom: 2rem;
+      margin: 3rem 2rem 0;
+      z-index: 100;
+    }
+
+    .site-nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-1);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .site-nav a:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .site-nav a:hover::before {
+      left: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: var(--gradient-1);
+    }
+
+    @media (max-width: 768px) {
+      .timeline {
+        padding-left: 1rem;
+      }
+
+      .timeline article {
+        margin-left: 1rem;
+        padding: 1.5rem;
+      }
+
+      .timeline article::before {
+        left: -2rem;
+      }
+
+      .site-nav ul {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .site-nav a {
+        text-align: center;
+        padding: 1rem;
+      }
+
+      main {
+        padding: 1rem;
+      }
+
+      .results {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Focus styles for accessibility */
+    a:focus,
+    button:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Academic History</h1>
+  </header>
+
+  <main>
+    <section class="timeline">
+      <article>
+        <h3>High School</h3>
+        <p>Sekolah Menengah Taman Desa  • 2015–2020</p>
+        <p>Graduated with distinction in science and accounts module.</p>
+      </article>
+
+      <article>
+        <h3>College</h3>
+        <p>Perlis Matriculation College • 2021–2022</p>
+        <p>Specialized in Accounting.</p>
+      </article>
+
+      <article>
+        <h3>BSc Computer Science (Software Development)</h3>
+        <p>University Teknikal Malaysia Melaka • 2022–2026</p>
+        <p>Ongoing</p
+      </article>
+    </section>
+
+    <section class="results">
+      <h2>Academic Results</h2>
+      <ul>
+        <li>SPM 7A( 4A+, 2A, 1A-) , 1B, 2C+</li>
+        <li>Matriculation CGPA 3.83</li>
+        <li>MUET Band 5.0 </li>
+        <li>3x Degree Dean's List </li>
+        <li>Current CGPA 3.6</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="site-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <footer>
+    <p>&copy; 2025 Vishaall Kanagasabai. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideShare - Project Details | Vishaall Kanagasabai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --orange-color: #f97316;
+      --purple-color: #8b5cf6;
+      --cyan-color: #06b6d4;
+      --green-color: #10b981;
+      --dark-bg: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-orange: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      --gradient-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 35px 80px -15px rgba(102, 126, 234, 0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 45% 65%, rgba(102, 126, 234, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 75% 35%, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: backgroundShift 30s ease-in-out infinite;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+      25% { transform: translateX(-8px) translateY(-8px) rotate(1deg); }
+      50% { transform: translateX(8px) translateY(8px) rotate(-1deg); }
+      75% { transform: translateX(-4px) translateY(4px) rotate(0.5deg); }
+    }
+
+    .back-nav {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      z-index: 100;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .back-btn:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-header {
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      position: relative;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .project-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: var(--gradient-green);
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      animation: slideInDown 1s ease-out 0.3s both;
+    }
+
+    .project-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      background: var(--gradient-green);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease-out 0.5s both;
+    }
+
+    .project-subtitle {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .project-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .main-content {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      animation: slideInLeft 1s ease-out 0.9s both;
+    }
+
+    .main-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-green);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      animation: slideInRight 1s ease-out 1.1s both;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .info-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: var(--gradient-green);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tech-tag {
+      padding: 0.4rem 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--green-color);
+      font-weight: 500;
+    }
+
+    .project-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      background: var(--gradient-green);
+      border-radius: 16px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .project-link:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      background: var(--gradient-green);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--gradient-green);
+      border-radius: 2px;
+    }
+
+    .section p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .feature-card {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .feature-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--green-color);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .challenges-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .challenges-list li {
+      position: relative;
+      padding: 1rem 0 1rem 2.5rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .challenges-list li:last-child {
+      border-bottom: none;
+    }
+
+    .challenges-list li::before {
+      content: '🚗';
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+    }
+
+    .gallery-caption {
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: var(--gradient-green);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Responsive design */
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .sidebar {
+        order: -1;
+      }
+
+      .back-nav {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 2rem 2rem 0;
+      }
+
+      .project-header {
+        padding: 2rem 2rem 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 2rem;
+      }
+
+      .project-content {
+        padding: 0 1rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .image-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .back-nav {
+        margin: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    a:focus,
+    .info-card:focus {
+      outline: 2px solid var(--green-color);
+      outline-offset: 2px;
+    }
+
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      :root {
+        --border-color: rgba(255, 255, 255, 0.3);
+        --card-bg: rgba(255, 255, 255, 0.1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="back-nav">
+    <a href="projects.html" class="back-btn">
+      ← Back to Projects
+    </a>
+  </nav>
+
+  <header class="project-header">
+    <div class="project-badge">Mobile Application</div>
+    <h1>RideShare</h1>
+    <p class="project-subtitle">Eco-friendly carpool ride sharing platform connecting commuters for sustainable transportation</p>
+  </header>
+
+  <div class="project-content">
+    <div class="content-grid">
+      <main class="main-content">
+        
+        <section class="section">
+          <h2>Project Overview</h2>
+          <p>RideShare is an innovative carpool ride sharing application designed to reduce carbon emissions and traffic congestion by connecting commuters traveling similar routes. The platform promotes sustainable transportation while helping users save money on fuel and reduce their environmental footprint.</p>
+          
+          <p>The application features intelligent route matching, real-time GPS tracking, secure payment processing, and a comprehensive rating system to ensure safe and reliable carpooling experiences for both drivers and passengers.</p>
+        </section>
+
+        <section class="section">
+          <h2>Key Features</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <h4>🗺️ Smart Route Matching</h4>
+              <p>AI-powered algorithm matches users based on optimal routes, departure times, and destination proximity for efficient carpooling.</p>
+            </div>
+            <div class="feature-card">
+              <h4>📍 Real-time Tracking</h4>
+              <p>Live GPS tracking allows passengers to monitor driver location and estimated arrival times with push notifications.</p>
+            </div>
+            <div class="feature-card">
+              <h4>🔒 Safety First</h4>
+              <p>Comprehensive safety features including driver verification, passenger screening, emergency contacts, and in-app SOS button.</p>
+            </div>
+            <div class="feature-card">
+              <h4>💰 Cost Splitting</h4>
+              <p>Automatic fare calculation and splitting based on distance traveled, with multiple payment options and expense tracking.</p>
+            </div>
+            <div class="feature-card">
+              <h4>⭐ Rating System</h4>
+              <p>Mutual rating system for drivers and passengers to maintain community trust and service quality standards.</p>
+            </div>
+            <div class="feature-card">
+              <h4>🌱 Carbon Footprint</h4>
+              <p>Track environmental impact with CO2 savings calculator and eco-friendly achievements to encourage sustainable commuting.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Technical Implementation</h2>
+          <p>RideShare is built as a cross-platform mobile application using React Native for consistent performance across iOS and Android devices. The backend infrastructure utilizes Node.js with Express framework and MongoDB for scalable data management.</p>
+          
+          <p>Real-time features are powered by Socket.io for instant messaging and location updates. Google Maps API integration provides accurate routing and navigation, while Stripe handles secure payment processing with PCI compliance.</p>
+        </section>
+
+        <section class="section">
+          <h2>Challenges & Solutions</h2>
+          <ul class="challenges-list">
+            <li><strong>Route Optimization:</strong> Developed machine learning algorithm that analyzes traffic patterns, user preferences, and historical data to suggest optimal carpool matches and routes.</li>
+            <li><strong>Safety & Trust:</strong> Implemented multi-layer verification system including driver license validation, background checks, and emergency contact integration for enhanced user safety.</li>
+            <li><strong>Real-time Coordination:</strong> Built robust real-time communication system using WebSockets for instant location sharing, messaging, and ride status updates between users.</li>
+            <li><strong>Payment Fairness:</strong> Created dynamic pricing algorithm that calculates fair cost distribution based on distance, fuel prices, and route complexity for transparent expense sharing.</li>
+            <li><strong>Battery Optimization:</strong> Optimized GPS tracking and background services to minimize battery drain while maintaining accurate location updates and notifications.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Project Statistics</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">15K+</div>
+              <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">50K+</div>
+              <div class="stat-label">Rides Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">25%</div>
+              <div class="stat-label">CO2 Reduction</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">4.7/5</div>
+              <div class="stat-label">User Rating</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Screenshots</h2>
+          <div class="image-gallery">
+            <div class="gallery-item">
+              <img src="rideshare-home.jpg" alt="RideShare Home Screen" />
+              <div class="gallery-caption">Home screen with quick ride booking and route search functionality</div>
+            </div>
+            <div class="gallery-item">
+              <img src="rideshare-matching.jpg" alt="RideShare Matching Process" />
+              <div class="gallery-caption">Smart matching interface showing available carpool options and driver profiles</div>
+            </div>
+            <div class="gallery-item">
+              <img src="rideshare-tracking.jpg" alt="RideShare Live Tracking" />
+              <div class="gallery-caption">Real-time GPS tracking with driver location and estimated arrival time</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="sidebar">
+        <div class="info-card">
+          <h3>Technology Stack</h3>
+          <div class="tech-stack">
+            <span class="tech-tag">React Native</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">Socket.io</span>
+            <span class="tech-tag">Google Maps</span>
+            <span class="tech-tag">Stripe</span>
+            <span class="tech-tag">Firebase</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Project Duration</h3>
+          <p>8 months (March 2024 - October 2024)</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Team Size</h3>
+          <p>6 developers, 2 UI/UX designers, 1 project manager</p>
+        </div>
+
+        <div class="info-card">
+          <h3>My Role</h3>
+          <p>Mobile App Developer & Backend Lead</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Project Links</h3>
+          <div class="project-links">
+            <a href="#" class="project-link">
+              📱 iOS App Store
+            </a>
+            <a href="#" class="project-link">
+              🤖 Google Play Store
+            </a>
+            <a href="#" class="project-link">
+              📊 Analytics Dashboard
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+</body>
+</html>

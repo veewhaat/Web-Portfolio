@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me - Vishaall Ngat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --orange-color: #f97316;
+      --purple-color: #8b5cf6;
+      --cyan-color: #06b6d4;
+      --green-color: #10b981;
+      --pink-color: #ec4899;
+      --dark-bg: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-orange: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      --gradient-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --gradient-pink: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 35px 80px -15px rgba(102, 126, 234, 0.4);
+    }
+
+    [data-theme="light"] {
+      --dark-bg: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      transition: all 0.3s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 15% 25%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 45% 65%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 75% 35%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: backgroundShift 30s ease-in-out infinite;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+      25% { transform: translateX(-8px) translateY(-8px) rotate(1deg); }
+      50% { transform: translateX(8px) translateY(8px) rotate(-1deg); }
+      75% { transform: translateX(-4px) translateY(4px) rotate(0.5deg); }
+    }
+
+    /* Navigation */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-primary);
+      background: var(--card-bg);
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle:hover {
+      background: var(--gradient-purple);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Page Header */
+    .page-header {
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 3px;
+      background: var(--gradient-orange);
+      border-radius: 2px;
+      animation: expandWidth 1s ease-out 0.5s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 120px; }
+    }
+
+    .page-header .profile-pic {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 2rem auto;
+      border: 4px solid var(--gradient-1);
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      z-index: 1;
+      animation: profileFloat 1.2s ease-out 0.3s both;
+    }
+
+    .page-header .profile-pic::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: var(--gradient-1);
+      border-radius: 50%;
+      z-index: -1;
+      animation: profileGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes profileGlow {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    @keyframes profileFloat {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .page-header .profile-pic:hover {
+      transform: scale(1.05) rotateY(5deg);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section {
+      margin-bottom: 4rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gradient-purple);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: var(--gradient-cyan);
+      border-radius: 1px;
+    }
+
+    .section h2 i {
+      color: var(--orange-color);
+      font-size: 1.5rem;
+      background: var(--gradient-orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .content-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-cyan);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .content-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .content-card:hover {
+      transform: translateY(-8px) rotateY(2deg);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .content-card p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .content-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      color: var(--text-primary);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: statCardFloat 0.8s ease-out forwards;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.2s; --stat-gradient: var(--gradient-orange); }
+    .stat-card:nth-child(2) { animation-delay: 0.4s; --stat-gradient: var(--gradient-purple); }
+    .stat-card:nth-child(3) { animation-delay: 0.6s; --stat-gradient: var(--gradient-cyan); }
+
+    @keyframes statCardFloat {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--stat-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .stat-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: var(--stat-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Quote Section */
+    .quote-section {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      margin: 3rem 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .quote-section::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.2;
+      font-family: serif;
+    }
+
+    .quote-section:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .quote-text {
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+    }
+
+    .quote-author {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Interests Grid */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .interest-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interest-card:nth-child(1) { --interest-gradient: var(--gradient-1); }
+    .interest-card:nth-child(2) { --interest-gradient: var(--gradient-orange); }
+    .interest-card:nth-child(3) { --interest-gradient: var(--gradient-green); }
+    .interest-card:nth-child(4) { --interest-gradient: var(--gradient-purple); }
+
+    .interest-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--interest-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .interest-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .interest-card:hover {
+      transform: translateY(-8px) rotateY(2deg);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .interest-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--interest-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.5rem;
+      color: white;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .interest-card:hover .interest-icon {
+      transform: scale(1.1) rotateY(10deg);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .interest-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .interest-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Navigation at bottom */
+    .bottom-nav {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-item {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-1);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .nav-item:hover::before {
+      left: 0;
+    }
+
+    .nav-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      color: white;
+    }
+
+    .nav-item i {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: var(--gradient-1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .page-header {
+        padding: 6rem 1rem 3rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .main-content {
+        padding: 2rem 1rem;
+      }
+
+      .content-card {
+        padding: 2rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .stat-card {
+        padding: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .quote-section {
+        padding: 2rem;
+      }
+
+      .quote-text {
+        font-size: 1.1rem;
+      }
+
+      .interest-card:hover {
+        transform: translateY(-4px) rotateY(0deg);
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .content-card:focus, .interest-card:focus, .nav-item:focus {
+      outline: 2px solid var(--orange-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Vishaall Kanagasabai</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Me</a></li>
+        <li><a href="academic.html">Academic History</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <h1>About Me</h1>
+    <img src="profile.jpg" alt="Profile Picture" class="profile-pic" />
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Quick Stats -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Years of Study</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3.6</div>
+        <div class="stat-label">GPA Achievement</div>
+      </div>
+    </div>
+
+    <!-- Introduction Section -->
+    <section class="section fade-in">
+      <h2><i class="fas fa-user"></i>Introduction</h2>
+      <div class="content-card">
+        <p>My name is Vishaall A/L Kanagasabai, born on 11 November 2003. </p>
+        <p>Currently pursuing my degree, my goal is to excel academically while gaining practical knowledge and skills that I can apply in the future. I aspire to build a successful career in the IT and business industries, continuously learning and growing until I find the right path that aligns with my passions and purpose.<p>
+        <p>Throughout my academic career, I've developed a strong foundation in programming languages, software architecture, and user experience design. I believe in writing clean, efficient code and creating applications that are both functional and delightful to use.</p>
+        <p>What drives me is the endless possibility that technology offers to innovate, create, and connect people. Every project I work on is an opportunity to learn something new and push the boundaries of what's possible.</p>
+      </div>
+    </section>
+
+    <!-- Quote Section -->
+    <div class="quote-section fade-in">
+      <div class="quote-text">"Everything starts from the mind"</div>
+      <div class="quote-author">- My personal motto</div>
+    </div>
+
+    <!-- Family Background Section -->
+    <section class="section fade-in">
+      <h2><i class="fas fa-home"></i>Family Background</h2>
+      <div class="content-card">
+        <p>Coming from a supportive family that values education and personal growth. Me and my family are living in Rawang, Selangor. I come from a beautifully diverse background of Iban, Indian, and Chinese heritage. My father is of Chindian descent (Chinese and Indian), while my mother is Iban from Sarawak. I am the third child in a family of five siblings—two boys and three girls—all of whom are doing well in both their material and spiritual lives.I've been encouraged to pursue my passions from an early age. My family has been instrumental in shaping my work ethic and determination to excel in everything I do.</p>
+        <p>Spiritual growth has always been an essential part of my family's journey. Together, we practice Raj Yoga Meditation, a path of inner peace and self-discovery inspired by the teachings of the Brahma Kumaris Foundation, based in Mount Abu, India. This practice has deeply shaped our daily lives, promoting mindfulness and emotional balance. <p>
+        <p>Personally, I’m grateful for the lessons life has taught me from a young age, shaping me into who I am today. I have a strong interest in both sports and the arts. Since primary school, I’ve enjoyed running and jogging, often participating in competitive races. On the artistic side, my passion lies in Indian traditional music. I've been actively involved in sangeetham and playing the veena since childhood, which has allowed me to stay connected to my cultural roots.<p>
+        <p>Growing up in an environment that emphasized the importance of continuous learning and helping others has influenced my approach to both academic and professional endeavors. These values continue to guide me as I navigate my career in technology.</p>
+      </div>
+    </section>
+
+    <!-- Personal Interests Section -->
+    <section class="section fade-in">
+      <h2><i class="fas fa-heart"></i>Personal Interests</h2>
+      <div class="interests-grid">
+        <div class="interest-card">
+          <div class="interest-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Programming</h3>
+          <p>I love exploring new programming languages and frameworks, always eager to learn the latest technologies and best practices.</p>
+        </div>
+        <div class="interest-card">
+          <div class="interest-icon">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3>Design</h3>
+          <p>UI/UX design fascinates me - creating beautiful, intuitive interfaces that enhance user experience is both challenging and rewarding.</p>
+        </div>
+        <div class="interest-card">
+          <div class="interest-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>Learning</h3>
+          <p>Continuous learning is my passion. I regularly read tech blogs, take online courses, and attend webinars to stay updated with industry trends.</p>
+        </div>
+        <div class="interest-card">
+          <div class="interest-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Collaboration</h3>
+          <p>Working with diverse teams and contributing to open-source projects helps me grow both personally and professionally.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-grid">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        Home
+      </a>
+      <a href="academic.html" class="nav-item">
+        <i class="fas fa-graduation-cap"></i>
+        Academic History
+      </a>
+      <a href="achievements.html" class="nav-item">
+        <i class="fas fa-trophy"></i>
+        Achievements
+      </a>
+      <a href="projects.html" class="nav-item">
+        <i class="fas fa-project-diagram"></i>
+        Projects
+      </a>
+      <a href="skills.html" class="nav-item">
+        <i class="fas fa-cogs"></i>
+        Skills
+      </a>
+      <a href="contact.html" class="nav-item">
+        <i class="fas fa-envelope"></i>
+        Contact
+      </a>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vishaall Kanagasabai. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = themeToggle.querySelector('i');
+    
+    // Check for saved theme preference or default to dark mode
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // Close mobile menu when clicking on a link
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove("active");
+      }
+    });
+
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 200);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Enhanced card interactions
+    document.querySelectorAll('.content-card, .interest-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-8px) rotateY(2deg)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) rotateY(0)';
+      });
+    });
+
+    // Special animation for interest card icons
+    document.querySelectorAll('.interest-icon').forEach(icon => {
+      icon.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1) rotateY(10deg)';
+      });
+      
+      icon.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1) rotateY(0)';
+      });
+    });
+
+    // Navigation background on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.top-nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'var(--card-bg)';
+        nav.style.borderBottom = '1px solid var(--border-color)';
+      } else {
+        nav.style.background = 'var(--card-bg)';
+        nav.style.borderBottom = '1px solid var(--border-color)';
+      }
+    });
+  </script>
+
+</body>
+</html>

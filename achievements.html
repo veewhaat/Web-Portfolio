@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Achievements - Vishaall Kanagasabai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --gold-color: #ffd700;
+      --dark-bg: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 35px 80px -15px rgba(102, 126, 234, 0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(240, 147, 251, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: backgroundShift 20s ease-in-out infinite;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      33% { transform: translateX(-10px) translateY(-10px); }
+      66% { transform: translateX(10px) translateY(10px); }
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      position: relative;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      position: relative;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--gradient-gold);
+      border-radius: 2px;
+      animation: expandWidth 1s ease-out 0.5s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 100px; }
+    }
+
+    .achievements-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .achievement-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: slideInUp 0.8s ease-out forwards;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .achievement-card:nth-child(1) { animation-delay: 0.2s; }
+    .achievement-card:nth-child(2) { animation-delay: 0.4s; }
+    .achievement-card:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .achievement-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .achievement-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .achievement-card::after {
+      content: '🏆';
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      opacity: 0;
+      transform: rotate(-15deg) scale(0);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .achievement-card:hover::after {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    .achievement-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
+      transition: transform 0.4s ease;
+      background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .achievement-card img::before {
+      content: '🏅';
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.3;
+    }
+
+    .achievement-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .achievement-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 1.5rem 1.5rem 1rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .achievement-card p {
+      color: var(--text-secondary);
+      margin: 0 1.5rem 1.5rem;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Achievement badges */
+    .achievement-card[data-achievement="1"] {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, var(--card-bg) 100%);
+    }
+
+    .achievement-card[data-achievement="2"] {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, var(--card-bg) 100%);
+    }
+
+    .achievement-card[data-achievement="3"] {
+      background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, var(--card-bg) 100%);
+    }
+
+    .site-nav {
+      position: sticky;
+      bottom: 2rem;
+      margin: 3rem 2rem 0;
+      z-index: 100;
+    }
+
+    .site-nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-1);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .site-nav a:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .site-nav a:hover::before {
+      left: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: var(--gradient-1);
+    }
+
+    /* Floating achievement particles */
+    .achievement-card .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold-color);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100px) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .achievement-card:hover .particle {
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .achievement-card .particle:nth-child(1) { left: 20%; animation-delay: 0s; }
+    .achievement-card .particle:nth-child(2) { left: 40%; animation-delay: 0.5s; }
+    .achievement-card .particle:nth-child(3) { left: 60%; animation-delay: 1s; }
+    .achievement-card .particle:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .achievements-grid {
+        grid-template-columns: 1fr;
+        padding: 2rem 1rem;
+        gap: 1.5rem;
+      }
+
+      .achievement-card {
+        max-width: 100%;
+      }
+
+      .site-nav ul {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .site-nav a {
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .page-header {
+        padding: 3rem 1rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .achievements-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Focus styles for accessibility */
+    a:focus,
+    .achievement-card:focus {
+      outline: 2px solid var(--gold-color);
+      outline-offset: 2px;
+    }
+
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      :root {
+        --border-color: rgba(255, 255, 255, 0.3);
+        --card-bg: rgba(255, 255, 255, 0.1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Achievements</h1>
+  </header>
+
+  <main class="achievements-grid">
+    <div class="achievement-card" data-achievement="1" tabindex="0">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <img src="achievement1.jpg" alt="Hackathon Winner" />
+      <h3>Hackathon Winner</h3>
+      <p>Won 1st place at TechFusion Hackathon 2023</p>
+    </div>
+
+    <div class="achievement-card" data-achievement="2" tabindex="0">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <img src="achievement2.jpg" alt="Dean's List" />
+      <h3>Dean's List Recipient</h3>
+      <p>Awarded for academic excellence in 2021 and 2022</p>
+    </div>
+
+    <div class="achievement-card" data-achievement="3" tabindex="0">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <img src="achievement3.jpg" alt="Best Final Year Project" />
+      <h3>Best Final Year Project</h3>
+      <p>Nominated for Best Capstone Project in Software Development</p>
+    </div>
+  </main>
+
+  <nav class="site-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="academic.html">Academic History</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <footer>
+    <p>&copy; 2025 Vishaall Kanagasabai. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
